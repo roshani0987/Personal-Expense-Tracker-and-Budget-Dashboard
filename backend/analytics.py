@@ -33,7 +33,7 @@ def calculate_kpis(
             budgets_df[(budgets_df["budget_month"] == target_month) & (budgets_df["category"] == "OVERALL")]
             if not budgets_df.empty
             else pd.DataFrame()
-            
+
         )
     else:
         exp_slice = expenses_df
@@ -42,6 +42,7 @@ def calculate_kpis(
             budgets_df[budgets_df["category"] == "OVERALL"]
             if not budgets_df.empty
             else pd.DataFrame()
+            
         )
 
     total_income = round(float(inc_slice["amount"].sum()), 2) if not inc_slice.empty else 0.0
