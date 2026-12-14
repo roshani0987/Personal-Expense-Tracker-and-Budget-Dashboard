@@ -27,12 +27,13 @@ def calculate_kpis(
             income_df[income_df["income_month"] == target_month]
             if not income_df.empty
             else income_df
-            
+
         )
         bud_slice = (
             budgets_df[(budgets_df["budget_month"] == target_month) & (budgets_df["category"] == "OVERALL")]
             if not budgets_df.empty
             else pd.DataFrame()
+            
         )
     else:
         exp_slice = expenses_df
