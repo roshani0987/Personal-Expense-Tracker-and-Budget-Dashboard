@@ -50,6 +50,7 @@ def calculate_kpis(
         round(float(exp_slice.loc[exp_slice["transaction_type"] == "EXPENSE", "amount"].sum()), 2)
         if not exp_slice.empty
         else 0.0
+        
     )
     total_refunds = (
         round(float(exp_slice.loc[exp_slice["transaction_type"] == "REFUND", "amount"].sum()), 2)
