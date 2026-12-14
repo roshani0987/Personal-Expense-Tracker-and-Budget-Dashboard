@@ -56,7 +56,7 @@ def calculate_kpis(
         round(float(exp_slice.loc[exp_slice["transaction_type"] == "REFUND", "amount"].sum()), 2)
         if not exp_slice.empty
         else 0.0
-        
+
     )
     total_expenses = round(float(exp_slice["net_amount"].sum()), 2) if not exp_slice.empty else 0.0
     remaining_balance = round(total_income - total_expenses, 2)
@@ -91,6 +91,7 @@ def get_category_breakdown(
         if target_month and target_month != "ALL"
         else expenses_df
     )
+    
     if df.empty:
         return pd.DataFrame(columns=["category", "net_spent", "transaction_count", "share_pct"])
 
