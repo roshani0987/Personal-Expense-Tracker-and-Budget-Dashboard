@@ -216,7 +216,7 @@ def get_monthly_comparison(
         else (100.0 if r[month_b] > 0 else 0.0),
         axis=1,
     )
-    
+
     return merged.sort_values(by=month_b, ascending=False).reset_index(drop=True)
 
 
@@ -233,6 +233,7 @@ def get_payment_method_breakdown(
         if target_month and target_month != "ALL"
         else expenses_df
     )
+    
     if df.empty:
         return pd.DataFrame(columns=["payment_method", "net_spent", "transaction_count"])
 
