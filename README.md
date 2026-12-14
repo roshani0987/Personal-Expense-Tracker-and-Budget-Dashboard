@@ -61,35 +61,49 @@ Personal-Expense-Tracker/
 
 ---
 
-## Quick Start (CSV Demo Mode)
+## How to Run the Project (Step-by-Step)
 
-1. **Clone the repository and navigate into it:**
-   ```bash
-   git clone https://github.com/roshani0987/Personal-Expense-Tracker-and-Budget-Dashboard.git
-   cd Personal-Expense-Tracker-and-Budget-Dashboard
-   ```
+### 1. Clone the Repository
+```bash
+git clone https://github.com/roshani0987/Personal-Expense-Tracker-and-Budget-Dashboard.git
+cd Personal-Expense-Tracker-and-Budget-Dashboard
+```
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Create a Virtual Environment (Optional but Recommended)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-3. **Run the automated test suite:**
-   ```bash
-   pytest -v
-   ```
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-4. **Launch the Streamlit Dashboard:**
-   ```bash
-   streamlit run frontend/app.py
-   ```
-   By default (`USE_ORACLE=false`), the app runs in **CSV Demo Mode** using `data/sample_expenses.csv`.
+### 4. Configure Environment (CSV Demo Mode vs Oracle SQL)
+Copy `.env.example` to `.env`:
+```powershell
+Copy-Item .env.example .env
+```
+By default, `USE_ORACLE=false` runs the application immediately in **CSV Demo Mode** using `data/sample_expenses.csv` with zero database setup required.
+
+### 5. Run the Automated Tests
+```bash
+pytest -v
+```
+Expected result: all 9 tests in `tests/test_expenses.py` and `tests/test_budget.py` pass.
+
+### 6. Launch the Streamlit Application
+```bash
+streamlit run frontend/app.py
+```
+Open your browser at `http://localhost:8501` to use the dashboard.
 
 ---
 
-## Oracle SQL & PL/SQL Setup
+## Oracle SQL & PL/SQL Setup (Production Database Mode)
 
-To run with an Oracle Database instance (e.g., Oracle XE / Oracle 21c+ / Autonomous DB):
+To connect the backend to an Oracle Database (Oracle XE / Oracle 21c+ / Autonomous DB):
 
 1. Execute the SQL scripts in order inside SQL*Plus or Oracle SQL Developer:
    1. `database/create_tables.sql`
@@ -97,7 +111,7 @@ To run with an Oracle Database instance (e.g., Oracle XE / Oracle 21c+ / Autonom
    3. `database/views.sql`
    4. `database/budget_check.sql`
 
-2. Create a `.env` file from `.env.example` (never commit `.env`):
+2. Update `.env` with your Oracle credentials (never commit `.env` to GitHub):
    ```ini
    USE_ORACLE=true
    ORACLE_USER=your_oracle_username
@@ -105,13 +119,25 @@ To run with an Oracle Database instance (e.g., Oracle XE / Oracle 21c+ / Autonom
    ORACLE_DSN=localhost:1521/XEPDB1
    ```
 
-3. Restart `streamlit run frontend/app.py` — the sidebar status badge will switch to **Oracle SQL**.
+3. Restart the app:
+   ```bash
+   streamlit run frontend/app.py
+   ```
+   The sidebar status pill will switch from **CSV Demo Mode** to **Oracle SQL**, and the Budget Management breach check will invoke `sp_check_monthly_budget` directly in Oracle PL/SQL.
 
 ---
 
-## Microsoft Power BI Integration
+## Microsoft Power BI Dashboard Setup
 
-Follow [dashboard/powerbi_guide.md](dashboard/powerbi_guide.md) and [dashboard/dax_measures.md](dashboard/dax_measures.md) to load either the exported star-schema CSVs or Oracle SQL views into Power BI Desktop and configure KPI cards, category pie charts, spending trend lines, slicers, and budget breach indicators.
+Follow [dashboard/powerbi_guide.md](dashboard/powerbi_guide.md) and [dashboard/dax_measures.md](dashboard/dax_measures.md) to load either the exported star-schema CSVs (`Reports -> Export Power BI Dataset`) or the Oracle SQL views (`VW_EXPENSE_DETAILS`, `VW_MONTHLY_EXPENSE_SUMMARY`, `VW_CATEGORY_MONTHLY_SPENDING`, `VW_MONTHLY_BUDGET_HEALTH`) into Power BI Desktop.
+
+---
+
+## Reports & Documentation
+
+- [Data Quality & Reconciliation Report](reports/data_quality_report.md)
+- [Financial Insights Summary](reports/insights_summary.md)
+- [Automated & Manual Test Cases](reports/test_cases.md)
 
 ---
 
