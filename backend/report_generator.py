@@ -11,6 +11,7 @@ from backend.category_manager import STANDARD_CATEGORIES
 
 
 def dataframe_to_csv_bytes(df: pd.DataFrame) -> bytes:
+    
     """Convert any DataFrame to UTF-8 CSV bytes suitable for Streamlit download."""
     export_df = df.copy()
     for col in export_df.columns:
