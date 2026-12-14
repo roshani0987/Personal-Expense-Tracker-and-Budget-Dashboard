@@ -91,7 +91,7 @@ def get_category_breakdown(
         if target_month and target_month != "ALL"
         else expenses_df
     )
-    
+
     if df.empty:
         return pd.DataFrame(columns=["category", "net_spent", "transaction_count", "share_pct"])
 
@@ -104,6 +104,7 @@ def get_category_breakdown(
         .sort_values(by="net_spent", ascending=False)
         .reset_index(drop=True)
     )
+    
     grouped["net_spent"] = grouped["net_spent"].round(2)
     positive_total = grouped["net_spent"].clip(lower=0).sum()
     grouped["share_pct"] = (
