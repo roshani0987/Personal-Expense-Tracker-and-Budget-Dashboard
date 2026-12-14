@@ -8,6 +8,7 @@ Export Power BI-ready tables directly from the **Reports** page in the Streamlit
 - `fact_budgets.csv` (Monthly & category budgets fact table)
 - `dim_categories.csv` (Category dimension table)
 
+
 Also create a calculated **Date Dimension (`DimDate`)** in Power BI using DAX:
 
 ```dax
