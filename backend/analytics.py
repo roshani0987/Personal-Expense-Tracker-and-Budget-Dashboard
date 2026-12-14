@@ -150,7 +150,7 @@ def get_monthly_trend(
             .agg(total_income=("amount", "sum"))
             .rename(columns={"income_month": "expense_month"})
         )
-        
+
         trend = trend.merge(inc_monthly, on="expense_month", how="left")
         trend["total_income"] = trend["total_income"].fillna(0.0)
     else:
@@ -207,6 +207,7 @@ def get_monthly_comparison(
     cat_b = get_category_breakdown(expenses_df, target_month=month_b)[["category", "net_spent"]].rename(
         columns={"net_spent": month_b}
     )
+    
     merged = cat_a.merge(cat_b, on="category", how="outer").fillna(0.0)
     merged["difference"] = (merged[month_b] - merged[month_a]).round(2)
     merged["pct_change"] = merged.apply(
