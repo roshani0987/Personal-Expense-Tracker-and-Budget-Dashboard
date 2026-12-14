@@ -7,6 +7,7 @@ from typing import Dict, List, Optional
 STANDARD_CATEGORIES: List[str] = [
     "Food",
     "Shopping",
+    
     "Travel",
     "Education",
     "Healthcare",
