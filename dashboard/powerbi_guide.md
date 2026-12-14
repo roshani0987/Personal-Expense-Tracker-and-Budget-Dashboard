@@ -3,6 +3,7 @@
 > **Note:** This repository provides the complete Power BI-ready dataset exporter, star-schema data model, DAX measures, and visual layout specification. No `.pbix` binary file is bundled because Power BI Desktop is not installed in the current build environment.
 
 ## 1. Prepare the Data
+
 1. Launch the Streamlit application (`streamlit run frontend/app.py`).
 2. Navigate to **Reports** -> click **Export Power BI Star-Schema Dataset**, or run:
    ```python
