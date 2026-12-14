@@ -6,6 +6,7 @@ from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Tuple
 import pandas as pd
 
+
 from backend.category_manager import STANDARD_CATEGORIES, categorise_expense
 from backend.database import DatabaseManager
 
