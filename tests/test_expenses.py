@@ -39,6 +39,7 @@ def test_crud_operations(temp_env):
         description="Campus canteen lunch",
         transaction_type="EXPENSE",
     )
+    
     assert new_id > 0
     assert len(mgr.get_expenses()) == initial_count + 1
 
