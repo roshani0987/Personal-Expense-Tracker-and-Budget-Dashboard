@@ -1,24 +1,24 @@
 /* ============================================================================
-   Personal Expense Tracker & Budget Dashboard — Dark Violet Finance Theme
+   Personal Expense Tracker & Budget Dashboard — Clean White & Violet Theme
    ============================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg-primary: #090B10;
-    --bg-secondary: #111420;
-    --bg-card: #161A29;
-    --bg-card-hover: #1D2235;
-    --border-subtle: rgba(139, 92, 246, 0.22);
-    --border-muted: rgba(255, 255, 255, 0.08);
-    --accent-violet: #8B5CF6;
-    --accent-purple: #A855F7;
-    --accent-glow: rgba(139, 92, 246, 0.28);
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --success: #10B981;
-    --warning: #F59E0B;
-    --danger: #EF4444;
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F5F3FF;
+    --border-subtle: rgba(124, 58, 237, 0.28);
+    --border-muted: rgba(15, 23, 42, 0.10);
+    --accent-violet: #7C3AED;
+    --accent-purple: #9333EA;
+    --accent-glow: rgba(124, 58, 237, 0.14);
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --success: #059669;
+    --warning: #D97706;
+    --danger: #DC2626;
 }
 
 html, body, [class*="css"] {
@@ -28,14 +28,14 @@ html, body, [class*="css"] {
 
 /* Main App Canvas */
 .stApp {
-    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 35%),
+    background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.06), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(147, 51, 234, 0.04), transparent 35%),
                 var(--bg-primary);
 }
 
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0D1019 0%, #090B10 100%);
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
     border-right: 1px solid var(--border-muted);
 }
 
@@ -46,19 +46,19 @@ section[data-testid="stSidebar"] .stRadio > label {
 
 /* Brand Header Card */
 .brand-banner {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(22, 26, 41, 0.95));
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.09), rgba(248, 250, 252, 0.98));
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.25rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
 .brand-title {
     font-size: 1.65rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #FFFFFF 0%, #C084FC 100%);
+    background: linear-gradient(90deg, #1E1B4B 0%, #7C3AED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 0;
@@ -73,10 +73,11 @@ section[data-testid="stSidebar"] .stRadio > label {
 
 /* Custom KPI Cards */
 .kpi-card {
-    background: linear-gradient(160deg, var(--bg-card) 0%, #121521 100%);
+    background: var(--bg-card);
     border: 1px solid var(--border-muted);
     border-radius: 14px;
     padding: 1.1rem 1.2rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
 }
@@ -84,7 +85,7 @@ section[data-testid="stSidebar"] .stRadio > label {
 .kpi-card:hover {
     transform: translateY(-2px);
     border-color: var(--border-subtle);
-    box-shadow: 0 8px 24px var(--accent-glow);
+    box-shadow: 0 10px 24px var(--accent-glow);
 }
 
 .kpi-label {
@@ -113,7 +114,7 @@ section[data-testid="stSidebar"] .stRadio > label {
 .kpi-positive { color: var(--success); }
 .kpi-warning  { color: var(--warning); }
 .kpi-danger   { color: var(--danger); }
-.kpi-violet   { color: #C084FC; }
+.kpi-violet   { color: var(--accent-violet); }
 
 /* Section Container */
 .section-card {
@@ -122,6 +123,7 @@ section[data-testid="stSidebar"] .stRadio > label {
     border-radius: 14px;
     padding: 1.15rem 1.25rem;
     margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .section-header {
@@ -145,22 +147,22 @@ section[data-testid="stSidebar"] .stRadio > label {
 }
 
 .pill-demo {
-    background: rgba(139, 92, 246, 0.18);
-    color: #C084FC;
-    border: 1px solid rgba(139, 92, 246, 0.4);
+    background: rgba(124, 58, 237, 0.12);
+    color: #6D28D9;
+    border: 1px solid rgba(124, 58, 237, 0.32);
 }
 
 .pill-oracle {
-    background: rgba(16, 185, 129, 0.18);
-    color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: rgba(5, 150, 105, 0.12);
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.35);
 }
 
 /* Budget Progress Bar */
 .progress-track {
     width: 100%;
     height: 10px;
-    background: #23283D;
+    background: #E2E8F0;
     border-radius: 999px;
     overflow: hidden;
     margin: 0.45rem 0;
@@ -205,7 +207,7 @@ div[data-testid="stDataFrame"] {
 }
 
 div[data-testid="stMetric"] {
-    background: var(--bg-card);
+    background: var(--bg-secondary);
     border: 1px solid var(--border-muted);
     padding: 0.85rem;
     border-radius: 12px;
@@ -213,21 +215,21 @@ div[data-testid="stMetric"] {
 
 /* Alert Banners */
 .breach-banner {
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.45);
-    border-left: 4px solid #EF4444;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 4px solid #DC2626;
     border-radius: 10px;
     padding: 0.85rem 1rem;
     margin-bottom: 1rem;
-    color: #FECACA;
+    color: #991B1B;
 }
 
 .ok-banner {
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-left: 4px solid #10B981;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid #059669;
     border-radius: 10px;
     padding: 0.85rem 1rem;
     margin-bottom: 1rem;
-    color: #A7F3D0;
+    color: #065F46;
 }

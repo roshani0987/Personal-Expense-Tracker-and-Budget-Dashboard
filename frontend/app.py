@@ -104,10 +104,10 @@ def render_progress_bar(pct: float, is_breached: bool) -> str:
 
 def style_plotly_chart(fig: go.Figure, height: int = 360) -> go.Figure:
     fig.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(22, 26, 41, 0.55)",
-        font=dict(family="Inter, sans-serif", color="#E2E8F0"),
+        template="plotly_white",
+        paper_bgcolor="rgba(255,255,255,0)",
+        plot_bgcolor="rgba(248, 250, 252, 0.85)",
+        font=dict(family="Inter, sans-serif", color="#0F172A"),
         height=height,
         margin=dict(l=20, r=20, t=42, b=20),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
