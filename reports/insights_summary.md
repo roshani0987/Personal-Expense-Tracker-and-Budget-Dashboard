@@ -13,6 +13,7 @@
 1. **October Budget Breach:**
    - October 2026 saw net spending spike to **₹23,850.00** (an average of **₹769.35/day**), exceeding the ₹22,000.00 overall monthly budget by **₹1,850.00** (108.41% utilization).
    - At the category level, **Shopping** was the top driver in October at **₹4,900.00** net (₹5,800.00 gross minus ₹900.00 cashback refund), breaching its ₹4,000.00 category budget by **₹900.00**.
+   
 2. **Consistent Fixed Costs (Bills):**
    - In September, November, and December, **Bills** (hostel rent share, electricity, and broadband) was the highest spending category (`₹4,200.00`, `₹4,500.00`, and `₹4,700.00` respectively).
 3. **Impact of Refunds on Net Spending:**
