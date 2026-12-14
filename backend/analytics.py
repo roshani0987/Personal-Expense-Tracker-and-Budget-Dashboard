@@ -127,7 +127,7 @@ def get_monthly_trend(
     df["gross_part"] = df.apply(
         lambda r: float(r["amount"]) if r["transaction_type"] == "EXPENSE" else 0.0, axis=1
     )
-    
+
     df["refund_part"] = df.apply(
         lambda r: float(r["amount"]) if r["transaction_type"] == "REFUND" else 0.0, axis=1
     )
@@ -150,6 +150,7 @@ def get_monthly_trend(
             .agg(total_income=("amount", "sum"))
             .rename(columns={"income_month": "expense_month"})
         )
+        
         trend = trend.merge(inc_monthly, on="expense_month", how="left")
         trend["total_income"] = trend["total_income"].fillna(0.0)
     else:
