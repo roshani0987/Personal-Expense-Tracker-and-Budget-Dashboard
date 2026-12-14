@@ -1,0 +1,39 @@
+# Environment & Secrets
+.env
+.env.local
+*.env
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Cache & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local Runtime Demo State (keep sample_expenses.csv tracked)
+data/runtime_*.csv
+data/demo_*.csv
+data/powerbi_export_*.csv
+exports/
