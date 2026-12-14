@@ -11,6 +11,7 @@ import pandas as pd
 
 def calculate_kpis(
     expenses_df: pd.DataFrame,
+    
     income_df: pd.DataFrame,
     budgets_df: pd.DataFrame,
     target_month: Optional[str] = None,
