@@ -8,6 +8,7 @@ Executed via `backend/data_cleaning.py: clean_expenses_dataframe()` on the 32-ro
 | Total Input Rows | 32 | Loaded from `data/sample_expenses.csv` |
 | Total Output Rows | 32 | All valid records retained after normalization |
 | Invalid Dates Dropped | 0 | `pd.to_datetime(..., errors='coerce')` |
+
 | Zero / Non-Numeric Amounts Dropped | 0 | Numeric coercion + non-zero validation |
 | Duplicate Records Removed | 0 | Deduplication by `expense_id` and content tuple |
 | Missing / Uncategorised Categories Auto-Filled | 3 | Keyword-based classification in `category_manager.py` |

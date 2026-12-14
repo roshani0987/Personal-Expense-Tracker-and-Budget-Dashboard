@@ -13,6 +13,7 @@ SAMPLE_CSV = Path(__file__).resolve().parent.parent / "data" / "sample_expenses.
 
 
 @pytest.fixture()
+
 def budget_env(tmp_path: Path):
     data_dir = tmp_path / "data"
     data_dir.mkdir(parents=True, exist_ok=True)

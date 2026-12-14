@@ -6,6 +6,7 @@
 
 CREATE OR REPLACE PROCEDURE sp_check_monthly_budget (
     p_budget_month   IN  VARCHAR2,
+    
     p_breach_count   OUT NUMBER,
     p_status_message OUT VARCHAR2
 ) AS
