@@ -207,7 +207,7 @@ def get_monthly_comparison(
     cat_b = get_category_breakdown(expenses_df, target_month=month_b)[["category", "net_spent"]].rename(
         columns={"net_spent": month_b}
     )
-    
+
     merged = cat_a.merge(cat_b, on="category", how="outer").fillna(0.0)
     merged["difference"] = (merged[month_b] - merged[month_a]).round(2)
     merged["pct_change"] = merged.apply(
@@ -216,6 +216,7 @@ def get_monthly_comparison(
         else (100.0 if r[month_b] > 0 else 0.0),
         axis=1,
     )
+    
     return merged.sort_values(by=month_b, ascending=False).reset_index(drop=True)
 
 
