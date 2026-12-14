@@ -104,7 +104,7 @@ def get_category_breakdown(
         .sort_values(by="net_spent", ascending=False)
         .reset_index(drop=True)
     )
-    
+
     grouped["net_spent"] = grouped["net_spent"].round(2)
     positive_total = grouped["net_spent"].clip(lower=0).sum()
     grouped["share_pct"] = (
@@ -127,6 +127,7 @@ def get_monthly_trend(
     df["gross_part"] = df.apply(
         lambda r: float(r["amount"]) if r["transaction_type"] == "EXPENSE" else 0.0, axis=1
     )
+    
     df["refund_part"] = df.apply(
         lambda r: float(r["amount"]) if r["transaction_type"] == "REFUND" else 0.0, axis=1
     )
