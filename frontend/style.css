@@ -1,0 +1,233 @@
+/* ============================================================================
+   Personal Expense Tracker & Budget Dashboard — Dark Violet Finance Theme
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-primary: #090B10;
+    --bg-secondary: #111420;
+    --bg-card: #161A29;
+    --bg-card-hover: #1D2235;
+    --border-subtle: rgba(139, 92, 246, 0.22);
+    --border-muted: rgba(255, 255, 255, 0.08);
+    --accent-violet: #8B5CF6;
+    --accent-purple: #A855F7;
+    --accent-glow: rgba(139, 92, 246, 0.28);
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+}
+
+/* Main App Canvas */
+.stApp {
+    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 35%),
+                var(--bg-primary);
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0D1019 0%, #090B10 100%);
+    border-right: 1px solid var(--border-muted);
+}
+
+section[data-testid="stSidebar"] .stRadio > label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Brand Header Card */
+.brand-banner {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(22, 26, 41, 0.95));
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.brand-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #FFFFFF 0%, #C084FC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
+/* Custom KPI Cards */
+.kpi-card {
+    background: linear-gradient(160deg, var(--bg-card) 0%, #121521 100%);
+    border: 1px solid var(--border-muted);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-subtle);
+    box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.kpi-subtext {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.4rem;
+}
+
+.kpi-positive { color: var(--success); }
+.kpi-warning  { color: var(--warning); }
+.kpi-danger   { color: var(--danger); }
+.kpi-violet   { color: #C084FC; }
+
+/* Section Container */
+.section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-muted);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.section-header {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Status Pill */
+.status-pill {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.pill-demo {
+    background: rgba(139, 92, 246, 0.18);
+    color: #C084FC;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.pill-oracle {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* Budget Progress Bar */
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #23283D;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.45rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-purple));
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.stButton > button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    color: #FFFFFF;
+}
+
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #6D28D9, #9333EA);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* DataFrames & Inputs */
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border-muted);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+div[data-testid="stMetric"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border-muted);
+    padding: 0.85rem;
+    border-radius: 12px;
+}
+
+/* Alert Banners */
+.breach-banner {
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-left: 4px solid #EF4444;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    color: #FECACA;
+}
+
+.ok-banner {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-left: 4px solid #10B981;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    color: #A7F3D0;
+}
