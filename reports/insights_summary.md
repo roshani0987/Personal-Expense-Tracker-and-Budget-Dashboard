@@ -16,8 +16,9 @@
 
 2. **Consistent Fixed Costs (Bills):**
    - In September, November, and December, **Bills** (hostel rent share, electricity, and broadband) was the highest spending category (`₹4,200.00`, `₹4,500.00`, and `₹4,700.00` respectively).
-   
+
 3. **Impact of Refunds on Net Spending:**
    - Across the dataset, **₹2,750.00** in refunds (`₹1,200.00` in Sep, `₹900.00` in Oct, `₹650.00` in Nov) reduced gross outflow from `₹59,880.00` to `₹57,130.00` net spending.
+   
 4. **Savings & Cashflow Health:**
    - Monthly remaining balance remained positive across all four months, peaking at **₹22,550.00** in November 2026.
