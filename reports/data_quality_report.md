@@ -1,7 +1,8 @@
 # Data Quality & Reconciliation Report
 
 ## 1. Source Dataset Audit (`data/sample_expenses.csv`)
-Executed via `backend/data_cleaning.py: clean_expenses_dataframe()` on the 32-row source dataset:
+Executed via `backend/data_cleaning.py: 
+clean_expenses_dataframe()` on the 32-row source dataset:
 
 | Quality Dimension | Observed Count | Handling Strategy |
 | :--- | :---: | :--- |
@@ -26,6 +27,7 @@ Executed via `backend/data_cleaning.py: clean_expenses_dataframe()` on the 32-ro
    - `expense_id = 15` (`-900.00`, Shopping cashback refund in `2026-10`)
    - `expense_id = 24` (`-650.00`, Shopping cancellation refund in `2026-11`)
    - Stored with positive `amount` (`1200.00`, `900.00`, `650.00`), `transaction_type = 'REFUND'`, and signed `net_amount` (`-1200.00`, `-900.00`, `-650.00`) so gross spending, total refunds, and net spending all reconcile cleanly.
+   
 3. **Month-End Boundary Dates:**
    - Verified boundary transactions on `2026-09-30`, `2026-10-31`, and `2026-11-30` are grouped into their exact `YYYY-MM` period without off-by-one timezone shifts.
 
